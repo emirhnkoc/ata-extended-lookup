@@ -20,7 +20,8 @@ A modern, high-performance, and minimalist web-based lookup tool designed for ai
 ## 🚀 How to Use
 
 1. **Download**: Clone the repository or download the source files.
-2. **Launch**: Just open `index.html` in any modern web browser.
+2. **Launch**: Serve the folder over HTTP (e.g. `python -m http.server`) and open `index.html`, or open the file directly.
+   *Service worker/offline mode requires `http(s)` or `localhost`; opening the file directly disables the PWA features.*
 3. **Install (Optional)**: Click "Add to Home Screen" or the install icon in your browser to use it as an app.
 4. **Search**: Start typing names or codes (e.g., "32", "landing gear", "wheels").
 5. **Copy**: Click on any item to copy it to your clipboard with visual confirmation.
@@ -28,9 +29,18 @@ A modern, high-performance, and minimalist web-based lookup tool designed for ai
 ## 🛠️ Built With
 
 - **HTML5** & **Vanilla JavaScript** (ES6+)
-- **Tailwind CSS** (via CDN)
+- **Tailwind CSS** (precompiled, self-hosted)
 - **Google Fonts** (Inter & JetBrains Mono)
 - **Service Workers** for offline functionality
+
+### Rebuilding the CSS
+
+`tailwind.css` is committed so the app runs without a build step. If you add or
+remove Tailwind utility classes in `index.html`, regenerate it with:
+
+```bash
+npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o tailwind.css --minify
+```
 
 ## 📝 License
 

@@ -18,29 +18,11 @@
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="manifest" href="manifest.json">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        dark: {
-                            900: '#06080C',
-                            800: '#0A0D12',
-                            700: '#0E1318',
-                            600: '#141A22',
-                            500: '#1A222D',
-                        }
-                    }
-                }
-            }
-        }
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
     </script>
+
+    <link rel="stylesheet" href="tailwind.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -138,6 +120,12 @@
                 background-color: transparent;
             }
         }
+
+        @media (hover: none) {
+            .copy-btn {
+                opacity: 1 !important;
+            }
+        }
     </style>
 </head>
 
@@ -148,12 +136,12 @@
         class="sticky top-0 z-50 dark:bg-dark-900/90 bg-white/90 backdrop-blur-md border-b dark:border-white/5 border-slate-200 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <h1 class="text-lg font-semibold tracking-tight shrink-0 hidden sm:block">
-                <span class="text-sky-500">ATA</span> <span class="dark:text-white text-slate-800">Extended</span>
+                <span class="text-sky-700 dark:text-sky-400">ATA</span> <span class="dark:text-white text-slate-800">Extended</span>
             </h1>
 
             <div class="relative flex-1 max-w-xl">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-4 w-4 dark:text-slate-500 text-slate-400" xmlns="http://www.w3.org/2000/svg"
+                    <svg class="h-4 w-4 dark:text-slate-400 text-slate-500" xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd"
                             d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
@@ -161,11 +149,12 @@
                     </svg>
                 </div>
                 <input type="text" id="searchInput" placeholder="Search ATA codes, chapters, subsystems..."
-                    class="block w-full pl-9 pr-8 py-2 border dark:border-dark-500 border-slate-300 rounded-lg leading-5 dark:bg-dark-700/50 bg-white text-sm dark:text-slate-100 text-slate-800 dark:placeholder-slate-500 placeholder-slate-400 focus:outline-none dark:focus:bg-dark-700 focus:bg-white dark:focus:border-sky-500 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all duration-200"
+                    aria-label="Search ATA codes"
+                    class="block w-full pl-9 pr-8 py-2 border dark:border-dark-500 border-slate-300 rounded-lg leading-5 dark:bg-dark-700/50 bg-white text-sm dark:text-slate-100 text-slate-800 dark:placeholder-slate-500 placeholder-slate-500 focus:outline-none dark:focus:bg-dark-700 focus:bg-white dark:focus:border-sky-500 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all duration-200"
                     autofocus>
                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                     <kbd
-                        class="dark:text-slate-600 text-slate-400 text-[10px] dark:border-dark-500 border-slate-300 border rounded px-1 py-0.5 font-mono">/</kbd>
+                        class="dark:text-slate-400 text-slate-600 text-[10px] dark:border-dark-500 border-slate-300 border rounded px-1 py-0.5 font-mono">/</kbd>
                 </div>
             </div>
 
@@ -173,7 +162,7 @@
                 <!-- GitHub Link -->
                 <a href="https://github.com/emirhnkoc/ata-extended-lookup" target="_blank" rel="noopener noreferrer"
                     class="p-2 rounded-lg dark:bg-dark-600 bg-slate-100 dark:hover:bg-dark-500 hover:bg-slate-200 transition-colors dark:text-slate-400 text-slate-600"
-                    title="View on GitHub">
+                    title="View on GitHub" aria-label="View on GitHub">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path
                             d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
@@ -181,7 +170,7 @@
                 </a>
 
                 <!-- Theme Toggle -->
-                <button id="themeToggle"
+                <button id="themeToggle" type="button" aria-label="Toggle theme"
                     class="p-2 rounded-lg dark:bg-dark-600 bg-slate-100 dark:hover:bg-dark-500 hover:bg-slate-200 transition-colors"
                     title="Toggle theme">
                     <!-- Sun Icon (visible in dark mode) -->
@@ -209,16 +198,17 @@
     </main>
 
     <!-- Modal for Subsystems -->
-    <div id="subsModal" class="fixed inset-0 z-[100] hidden">
-        <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+    <div id="subsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSubtitle"
+        class="fixed inset-0 z-[100] hidden">
+        <div id="modalBackdrop" class="modal-backdrop absolute inset-0"></div>
         <div
             class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[80vh] dark:bg-dark-800 bg-white rounded-xl shadow-2xl border dark:border-dark-500 border-slate-200 overflow-hidden">
             <div class="flex items-center justify-between p-4 border-b dark:border-dark-500 border-slate-200">
                 <div>
-                    <h3 id="modalTitle" class="text-xl font-mono font-bold text-sky-500"></h3>
+                    <h3 id="modalTitle" class="text-xl font-mono font-bold text-sky-600 dark:text-sky-400"></h3>
                     <p id="modalSubtitle" class="text-sm dark:text-slate-400 text-slate-600"></p>
                 </div>
-                <button onclick="closeModal()"
+                <button id="modalClose" type="button" aria-label="Close modal"
                     class="p-2 dark:hover:bg-dark-600 hover:bg-slate-100 rounded-lg transition-colors">
                     <svg class="w-5 h-5 dark:text-slate-400 text-slate-500" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24">
@@ -236,7 +226,7 @@
     <!-- Footer -->
     <footer class="border-t dark:border-white/5 border-slate-200 py-6 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="text-xs dark:text-slate-700 text-slate-400 font-medium tracking-wide">
+            <p class="text-xs dark:text-slate-400 text-slate-600 font-medium tracking-wide">
                 Emirhan Koç <span class="mx-2 dark:text-slate-800 text-slate-300">|</span> Aircraft Maintenance and
                 Repair Student
             </p>
@@ -244,12 +234,12 @@
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast"
-        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-sky-500 text-white px-4 py-2 rounded-lg shadow-lg opacity-0 transition-all duration-300 pointer-events-none z-[200] font-medium text-sm flex items-center gap-2">
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-sky-700 text-white px-4 py-2 rounded-lg shadow-lg opacity-0 transition-all duration-300 pointer-events-none z-[200] font-medium text-sm flex items-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
         </svg>
-        <span>Copied!</span>
+        <span id="toastText">Copied!</span>
     </div>
 
     <script>
@@ -346,8 +336,6 @@
                     { code: "18-20", title: "Noise Analysis" }
                 ]
             },
-            { code: "89", title: "FLIGHT TEST INSTALLATION", group: "Aircraft General", subs: [] },
-
             // ==========================================
             // Group 2: AIRFRAME SYSTEMS
             // ==========================================
@@ -1316,16 +1304,31 @@
         const mainContent = document.getElementById('mainContent');
         const searchInput = document.getElementById('searchInput');
         const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
         const subsModal = document.getElementById('subsModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalClose = document.getElementById('modalClose');
         const modalTitle = document.getElementById('modalTitle');
         const modalSubtitle = document.getElementById('modalSubtitle');
         const modalContent = document.getElementById('modalContent');
         const themeToggle = document.getElementById('themeToggle');
 
         const MAX_VISIBLE_SUBS = 4;
+        // Maps chapter code -> chapter object currently rendered (including filtered subs)
+        const chapterRegistry = new Map();
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function renderData(data) {
             mainContent.innerHTML = '';
+            chapterRegistry.clear();
 
             const groups = {};
             data.forEach(item => {
@@ -1337,26 +1340,35 @@
 
                 const groupHeader = document.createElement('div');
                 groupHeader.className = "col-span-full pt-5 pb-2 border-b dark:border-dark-500/50 border-slate-200 mb-4";
-                groupHeader.innerHTML = `<h2 class="text-xs font-bold uppercase tracking-widest dark:text-slate-500 text-slate-400">${groupName}</h2>`;
+                groupHeader.innerHTML = `<h2 class="text-xs font-bold uppercase tracking-widest dark:text-slate-400 text-slate-600">${escapeHtml(groupName)}</h2>`;
                 mainContent.appendChild(groupHeader);
 
                 const grid = document.createElement('div');
                 grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8";
 
                 items.forEach(chapter => {
+                    // Remember the exact chapter object being displayed (filtered subs included)
+                    chapterRegistry.set(chapter.code, chapter);
+
                     const card = document.createElement('div');
                     card.className = "card-hover dark:bg-dark-700/50 bg-white border dark:border-dark-500/50 border-slate-200 rounded-xl p-5 transition-all duration-200 group relative";
+
+                    const code = escapeHtml(chapter.code);
+                    const title = escapeHtml(chapter.title);
+                    const copyValue = escapeHtml(`ATA ${chapter.code} - ${chapter.title}`);
 
                     const headerHtml = `
                         <div class="flex justify-between items-start mb-3">
                             <div class="min-w-0 flex-1">
-                                <h3 class="text-2xl font-mono font-bold text-sky-500 leading-none mb-1.5">${chapter.code}</h3>
-                                <p class="text-sm dark:text-slate-300 text-slate-700 font-medium leading-snug">${chapter.title}</p>
+                                <h3 class="text-2xl font-mono font-bold text-sky-600 dark:text-sky-400 leading-none mb-1.5">${code}</h3>
+                                <p class="text-sm dark:text-slate-300 text-slate-700 font-medium leading-snug">${title}</p>
                             </div>
-                            <button 
-                                onclick="event.stopPropagation(); copyWithFlash(this.closest('.card-hover'), 'ATA ${chapter.code} - ${chapter.title}')" 
-                                class="opacity-0 group-hover:opacity-100 transition-opacity p-2 dark:text-slate-500 text-slate-400 dark:hover:text-white hover:text-slate-700 dark:hover:bg-dark-600 hover:bg-slate-100 rounded-lg ml-2 shrink-0"
-                                title="Copy"
+                            <button
+                                type="button"
+                                data-copy="${copyValue}"
+                                data-flash="card"
+                                aria-label="Copy ${copyValue}"
+                                class="copy-btn opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-2 dark:text-slate-400 text-slate-600 dark:hover:text-white hover:text-slate-700 dark:hover:bg-dark-600 hover:bg-slate-100 rounded-lg ml-2 shrink-0"
                             >
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                             </button>
@@ -1370,25 +1382,30 @@
                         const remainingCount = chapter.subs.length - MAX_VISIBLE_SUBS;
 
                         visibleSubs.forEach(sub => {
+                            const subCode = escapeHtml(sub.code);
+                            const subTitle = escapeHtml(sub.title);
+                            const subCopyValue = escapeHtml(`ATA ${sub.code} - ${sub.title}`);
                             subsHtml += `
-                                <li class="sub-item group/sub flex items-center justify-between text-sm dark:text-slate-400 text-slate-600 dark:hover:text-sky-400 hover:text-sky-600 transition-colors cursor-pointer py-1.5 px-2 -mx-1 rounded-lg dark:hover:bg-dark-600/50 hover:bg-slate-50" onclick="event.stopPropagation(); copyWithFlash(this, 'ATA ${sub.code} - ${sub.title}')">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <span class="font-mono text-xs font-semibold dark:text-slate-500 text-slate-400 shrink-0">${sub.code}</span>
-                                        <span class="truncate">${sub.title}</span>
-                                    </div>
+                                <li>
+                                    <button type="button" data-copy="${subCopyValue}" aria-label="Copy ${subCopyValue}" class="sub-item group/sub flex w-full items-center justify-between text-left text-sm dark:text-slate-400 text-slate-600 dark:hover:text-sky-400 hover:text-sky-700 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-inset transition-colors cursor-pointer py-1.5 px-2 -mx-1 rounded-lg dark:hover:bg-dark-600/50 hover:bg-slate-50">
+                                        <span class="flex items-center gap-3 min-w-0">
+                                            <span class="font-mono text-xs font-semibold dark:text-slate-400 text-slate-600 shrink-0">${subCode}</span>
+                                            <span class="truncate">${subTitle}</span>
+                                        </span>
+                                    </button>
                                 </li>
                             `;
                         });
 
                         if (remainingCount > 0) {
-                            const chapterData = JSON.stringify(chapter).replace(/'/g, "\\'").replace(/"/g, '&quot;');
                             subsHtml += `
                                 <li class="pt-2">
-                                    <button 
-                                        onclick="event.stopPropagation(); openModal(${JSON.stringify(chapter).replace(/"/g, '&quot;')})"
-                                        class="w-full text-center text-xs font-medium text-sky-500 hover:text-sky-400 dark:bg-dark-600/30 bg-slate-50 hover:bg-slate-100 dark:hover:bg-dark-600/50 py-2 rounded-lg transition-colors"
+                                    <button
+                                        type="button"
+                                        data-open-chapter="${code}"
+                                        class="w-full text-center text-xs font-medium text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 dark:bg-dark-600/30 bg-slate-50 hover:bg-slate-100 dark:hover:bg-dark-600/50 py-2 rounded-lg transition-colors"
                                     >
-                                        + ${remainingCount} more subsystems
+                                        + ${escapeHtml(remainingCount)} more subsystems
                                     </button>
                                 </li>
                             `;
@@ -1405,29 +1422,38 @@
 
             if (data.length === 0) {
                 mainContent.innerHTML = `
-                    <div class="flex flex-col items-center justify-center py-20 dark:text-slate-600 text-slate-400">
-                        <svg class="w-12 h-12 mb-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <div class="flex flex-col items-center justify-center py-20 dark:text-slate-400 text-slate-600">
+                        <svg class="w-12 h-12 mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         <p class="text-sm">No ATA codes found.</p>
-                        <p class="text-xs opacity-60 mt-1">Try "Landing Gear" or "32-10"</p>
+                        <p class="text-xs mt-1">Try "Landing Gear" or "32-10"</p>
                     </div>
                 `;
             }
         }
 
         // --- Modal Functions ---
+        let previouslyFocused = null;
+
         function openModal(chapter) {
+            previouslyFocused = document.activeElement;
+
             modalTitle.textContent = `ATA ${chapter.code}`;
             modalSubtitle.textContent = chapter.title;
 
             let html = '<ul class="space-y-1">';
             chapter.subs.forEach(sub => {
+                const subCode = escapeHtml(sub.code);
+                const subTitle = escapeHtml(sub.title);
+                const subCopyValue = escapeHtml(`ATA ${sub.code} - ${sub.title}`);
                 html += `
-                    <li class="sub-item group/sub flex items-center justify-between text-base dark:text-slate-300 text-slate-600 dark:hover:text-sky-400 hover:text-sky-600 transition-all cursor-pointer py-2.5 px-3 -mx-1 rounded-lg dark:hover:bg-dark-600/50 hover:bg-slate-50" onclick="copyWithFlash(this, 'ATA ${sub.code} - ${sub.title}')">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="font-mono text-sm font-semibold dark:bg-dark-600 bg-slate-100 px-2.5 py-1 rounded dark:text-slate-300 text-slate-500 shrink-0">${sub.code}</span>
-                            <span class="truncate">${sub.title}</span>
-                        </div>
-                        <svg class="w-4 h-4 opacity-0 group-hover/sub:opacity-100 text-sky-500 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 01-2-2"></path></svg>
+                    <li>
+                        <button type="button" data-copy="${subCopyValue}" aria-label="Copy ${subCopyValue}" class="sub-item group/sub flex w-full items-center justify-between text-left text-base dark:text-slate-300 text-slate-600 dark:hover:text-sky-400 hover:text-sky-700 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-inset transition-all cursor-pointer py-2.5 px-3 -mx-1 rounded-lg dark:hover:bg-dark-600/50 hover:bg-slate-50">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <span class="font-mono text-sm font-semibold dark:bg-dark-600 bg-slate-100 px-2.5 py-1 rounded dark:text-slate-300 text-slate-700 shrink-0">${subCode}</span>
+                                <span class="truncate">${subTitle}</span>
+                            </span>
+                            <svg class="w-4 h-4 opacity-0 group-hover/sub:opacity-100 text-sky-600 dark:text-sky-400 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 01-2-2"></path></svg>
+                        </button>
                     </li>
                 `;
             });
@@ -1436,16 +1462,74 @@
 
             subsModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            modalClose.focus();
         }
 
         function closeModal() {
+            if (subsModal.classList.contains('hidden')) return;
             subsModal.classList.add('hidden');
             document.body.style.overflow = '';
+            if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+                previouslyFocused.focus();
+            }
+            previouslyFocused = null;
         }
 
-        // Close modal on Escape
+        modalBackdrop.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        // Escape to close + keep Tab focus inside the modal while it is open
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
+            if (subsModal.classList.contains('hidden')) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+                return;
+            }
+
+            if (e.key !== 'Tab') return;
+
+            const focusable = subsModal.querySelectorAll(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            if (focusable.length === 0) {
+                e.preventDefault();
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+
+        // --- Delegated click handling ---
+        mainContent.addEventListener('click', (e) => {
+            const copyEl = e.target.closest('[data-copy]');
+            if (copyEl) {
+                const flashTarget = copyEl.dataset.flash === 'card' ? copyEl.closest('.card-hover') : copyEl;
+                copyWithFlash(flashTarget, copyEl.dataset.copy);
+                return;
+            }
+
+            const moreBtn = e.target.closest('[data-open-chapter]');
+            if (moreBtn) {
+                const chapter = chapterRegistry.get(moreBtn.dataset.openChapter);
+                if (chapter) openModal(chapter);
+            }
+        });
+
+        modalContent.addEventListener('click', (e) => {
+            const copyEl = e.target.closest('[data-copy]');
+            if (!copyEl) return;
+            copyWithFlash(copyEl, copyEl.dataset.copy);
         });
 
         // --- Search Logic ---
@@ -1480,36 +1564,67 @@
 
         // Slash to focus
         document.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement !== searchInput) {
+            if (e.key === '/' && document.activeElement !== searchInput && subsModal.classList.contains('hidden')) {
                 e.preventDefault();
                 searchInput.focus();
             }
         });
 
         // --- Toast & Copy Logic ---
-        function copyToClipboard(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast();
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (err) {
+                    // Fall through to the legacy fallback below
+                }
+            }
+
+            let textarea = null;
+            try {
+                textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                return document.execCommand('copy');
+            } catch (err) {
+                return false;
+            } finally {
+                if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+            }
         }
 
-        function copyWithFlash(element, text) {
-            navigator.clipboard.writeText(text).then(() => {
-                // Add flash effect
+        async function copyWithFlash(element, text) {
+            let succeeded = false;
+            try {
+                succeeded = await copyText(text);
+            } catch (err) {
+                succeeded = false;
+            }
+
+            if (!succeeded) {
+                showToast('Copy failed');
+                return;
+            }
+
+            if (element) {
                 element.classList.add('copy-flash');
                 setTimeout(() => {
                     element.classList.remove('copy-flash');
                 }, 500);
-                showToast();
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
+            }
+            showToast('Copied!');
         }
 
         let toastTimeout;
-        function showToast() {
+        function showToast(message) {
+            toastText.textContent = message;
+
             toast.classList.remove('opacity-0', 'translate-y-2');
             toast.classList.add('opacity-100', 'translate-y-0');
 
@@ -1523,13 +1638,12 @@
         // --- Theme Toggle ---
         themeToggle.addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
-            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            try {
+                localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            } catch (e) {
+                // Storage can be blocked; the UI should still work.
+            }
         });
-
-        // Load saved theme
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        }
 
         // Initial Render
         renderData(ataData);
