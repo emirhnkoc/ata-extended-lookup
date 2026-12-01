@@ -101,12 +101,13 @@ export function ChapterDrawer({
                         {trMeta.trTitle}
                       </p>
                     )}
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--ink-muted)]">
                       <span className="font-mono">
                         {t.sourceLabel} {chapter.sourceChapter}
                       </span>
-                      <span>·</span>
-                      <span>{t.groupNames[chapter.group]}</span>
+                      <span className="rounded bg-[var(--bg-inset)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                        {t.groupNames[chapter.group]}
+                      </span>
                       {activeVariant.scope === 'military' && (
                         <span className="inline-flex items-center gap-1 rounded border border-[var(--accent-amber)]/30 bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-amber)]">
                           <Shield className="h-3 w-3" aria-hidden="true" />

@@ -96,11 +96,11 @@ export function ChapterRow({
         {/* Chapter Content */}
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <div className="min-w-0 flex-1">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <h3
                   lang={langAttr}
-                  className="text-base font-semibold leading-snug text-[var(--ink-primary)]"
+                  className="min-w-0 max-w-full break-words [overflow-wrap:anywhere] text-base font-semibold leading-snug text-[var(--ink-primary)]"
                 >
                   <HighlightText text={activeVariant.title} query={query} />
                 </h3>
@@ -158,6 +158,8 @@ export function ChapterRow({
               <button
                 type="button"
                 onClick={() => onOpenDrawer(chapter, activeVariant.id)}
+                aria-label={`${t.openDetails}: ATA ${chapter.code}`}
+                title={t.openDetails}
                 className="hover-surface inline-flex h-9 items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--ink-primary)]"
               >
                 <Maximize2 className="h-3.5 w-3.5 text-[var(--ink-secondary)]" aria-hidden="true" />

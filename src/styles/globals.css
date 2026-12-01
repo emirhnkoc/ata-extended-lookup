@@ -150,6 +150,13 @@ select {
   font-size: 16px;
 }
 
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 button,
 a,
 [role="button"],

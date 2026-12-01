@@ -250,18 +250,16 @@ export function Header({
                   key={g}
                   type="button"
                   aria-pressed={isActive}
+                  title={g === 'all' ? t.allZones : `${t.groupShortRanges[g]} · ${t.groupNames[g]}`}
                   onClick={() => onGroupChange(g)}
                   className={pillVariant({ active: isActive })}
                 >
                   {g === 'all' ? (
                     <span>{t.allZones}</span>
                   ) : (
-                    <>
-                      <span className="font-mono text-[11px] tabular-nums opacity-75">
-                        {t.groupShortRanges[g]}
-                      </span>
-                      <span className="hidden md:inline">{t.groupNames[g]}</span>
-                    </>
+                    <span className="font-mono text-[11px] tabular-nums">
+                      {t.groupShortRanges[g]}
+                    </span>
                   )}
                 </button>
               );
