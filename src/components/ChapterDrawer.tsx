@@ -80,12 +80,9 @@ export function ChapterDrawer({
               {/* Drawer Header */}
               <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-4 sm:px-6">
                 <div className="flex min-w-0 items-start gap-3">
-                  <div className="flex h-12 w-14 shrink-0 flex-col items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] font-mono">
+                  <div className="flex h-12 w-14 shrink-0 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] font-mono">
                     <span className="text-xl font-bold leading-none tabular-nums text-[var(--accent-primary)]">
                       {chapter.code}
-                    </span>
-                    <span className="mt-1 text-[10px] leading-none text-[var(--ink-muted)]">
-                      {chapter.sourceChapter}
                     </span>
                   </div>
 

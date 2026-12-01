@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { Command, Languages, Moon, Search, Star, Sun, X } from 'lucide-react';
+import { Command, Languages, Moon, Plane, Search, Star, Sun, X } from 'lucide-react';
 import type { RefObject } from 'react';
 import type { ResolvedTheme } from '../hooks/useTheme';
 import type { Translations } from '../i18n/translations';
@@ -84,13 +84,16 @@ export function Header({
       <div className="mx-auto max-w-6xl px-3 sm:px-6">
         {/* Top row: brand, search, utilities */}
         <div className="flex flex-wrap items-center gap-2.5 py-2.5 sm:flex-nowrap sm:gap-3">
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex h-8 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 font-mono text-xs font-semibold tracking-tight text-[var(--accent-primary)]">
-              ATA
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-primary)]"
+            >
+              <Plane className="h-4 w-4" />
             </span>
             <div className="leading-tight">
               <h1 className="text-sm font-semibold tracking-tight text-[var(--ink-primary)] sm:text-base">
-                {t.brandTitle}
+                <span className="font-mono text-[var(--accent-primary)]">ATA</span> Lookup
               </h1>
               <p className="font-mono text-[11px] text-[var(--ink-muted)]">{t.brandSubtitle}</p>
             </div>

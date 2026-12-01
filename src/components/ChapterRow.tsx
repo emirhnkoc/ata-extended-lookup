@@ -71,25 +71,16 @@ export function ChapterRow({
       className="group border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-4 transition-colors sm:px-5"
     >
       <div className="flex items-start gap-3 sm:gap-5">
-        {/* ATA Number Index */}
+        {/* ATA Number Index -> opens chapter details */}
         <button
           type="button"
-          onClick={(e) =>
-            onCopy(
-              `ATA ${chapter.code} - ${activeVariant.title}`,
-              `ATA ${chapter.code}`,
-              e.currentTarget.closest('article')
-            )
-          }
-          title={t.copyChapter}
-          aria-label={`${t.copyChapter}: ATA ${chapter.code}`}
-          className="hover-surface flex w-12 shrink-0 flex-col items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-1.5 font-mono sm:w-14"
+          onClick={() => onOpenDrawer(chapter, activeVariant.id)}
+          title={t.openDetails}
+          aria-label={`${t.openDetails}: ATA ${chapter.code}`}
+          className="hover-surface flex h-11 w-12 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono sm:h-12 sm:w-14"
         >
           <span className="text-lg font-semibold leading-none tabular-nums text-[var(--accent-primary)] sm:text-xl">
             {chapter.code}
-          </span>
-          <span className="mt-1 text-[10px] leading-none text-[var(--ink-muted)]">
-            {chapter.sourceChapter}
           </span>
         </button>
 
