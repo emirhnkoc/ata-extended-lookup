@@ -1,5 +1,249 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 :root {
   color-scheme: light dark;
+
+  /* Raw palette tokens */
+  --canvas-light: #F4F5F7;
+  --canvas-dark: #0B0F14;
+  --surface-light: #FFFFFF;
+  --surface-dark: #121821;
+  --inset-light: #EAECEF;
+  --inset-dark: #1A2330;
+  --border-subtle-light: #D8DEE6;
+  --border-subtle-dark: #243041;
+  --border-strong-light: #B8C2CF;
+  --border-strong-dark: #36475F;
+  --ink-primary-light: #0F172A;
+  --ink-primary-dark: #E8EEF5;
+  --ink-secondary-light: #475569;
+  --ink-secondary-dark: #94A3B8;
+  --ink-muted-light: #64748B;
+  --ink-muted-dark: #64748B;
+  --accent-primary-light: #0052B4;
+  --accent-primary-dark: #38BDF8;
+  --accent-primary-soft-light: #E6F0FC;
+  --accent-primary-soft-dark: #0C2538;
+  --accent-primary-ink-light: #FFFFFF;
+  --accent-primary-ink-dark: #06131F;
+  --accent-amber-light: #B45309;
+  --accent-amber-dark: #F59E0B;
+  --accent-amber-soft-light: #FEF3C7;
+  --accent-amber-soft-dark: #2A1D08;
+  --scrollbar-track-light: #EAECEF;
+  --scrollbar-track-dark: #0B0F14;
+  --scrollbar-thumb-light: #94A3B8;
+  --scrollbar-thumb-dark: #36475F;
+
+  /* Default (Light) fallback */
+  --bg-canvas: var(--canvas-light);
+  --bg-surface: var(--surface-light);
+  --bg-inset: var(--inset-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-soft: var(--accent-primary-soft-light);
+  --accent-primary-ink: var(--accent-primary-ink-light);
+  --accent-amber: var(--accent-amber-light);
+  --accent-amber-soft: var(--accent-amber-soft-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--canvas-dark);
+    --bg-surface: var(--surface-dark);
+    --bg-inset: var(--inset-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-soft: var(--accent-primary-soft-dark);
+    --accent-primary-ink: var(--accent-primary-ink-dark);
+    --accent-amber: var(--accent-amber-dark);
+    --accent-amber-soft: var(--accent-amber-soft-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --bg-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --bg-inset: light-dark(var(--inset-light), var(--inset-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-primary-soft: light-dark(var(--accent-primary-soft-light), var(--accent-primary-soft-dark));
+    --accent-primary-ink: light-dark(var(--accent-primary-ink-light), var(--accent-primary-ink-dark));
+    --accent-amber: light-dark(var(--accent-amber-light), var(--accent-amber-dark));
+    --accent-amber-soft: light-dark(var(--accent-amber-soft-light), var(--accent-amber-soft-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--accent-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  :root,
+  .custom-scroller {
+    scrollbar-width: auto;
+  }
+  :root::-webkit-scrollbar,
+  .custom-scroller::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :root::-webkit-scrollbar-track,
+  .custom-scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  :root::-webkit-scrollbar-thumb,
+  .custom-scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+/* Mobile-native & baseline accessibility */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  min-height: 100dvh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+button,
+a,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scrubber rail owns touch gestures strictly */
+.scrubber-rail {
+  touch-action: none;
+}
+
+/* Horizontal filter chip track: hide scrollbar visually while remaining scrollable */
+.chip-scroller {
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.chip-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hover states strictly gated to fine hover-capable pointers */
+.hover-surface {
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--bg-inset);
+  }
+}
+.hover-surface:active {
+  transform: scale(0.985);
+}
+
+/* Smooth details disclosure & no default marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Copy flash animation */
+@keyframes copyFlash {
+  0% {
+    background-color: var(--accent-primary-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.copy-flash {
+  animation: copyFlash 450ms ease-out;
+}
+
+/* Tabular figures for ATA codes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
