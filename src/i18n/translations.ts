@@ -67,8 +67,8 @@ export const translations: Record<Locale, Translations> = {
     clearSearch: 'Clear search',
     commandPaletteHint: 'Command menu',
     openCommandPalette: 'Open quick command palette (Ctrl+K)',
-    toggleThemeToLight: 'Switch to daylight hangar theme',
-    toggleThemeToDark: 'Switch to night apron dark theme',
+    toggleThemeToLight: 'Switch to Light theme',
+    toggleThemeToDark: 'Switch to Dark theme',
     switchLanguageLabel: 'Switch language to Turkish',
     scopeLabel: 'System scope',
     scopeOptions: {
@@ -142,8 +142,8 @@ export const translations: Record<Locale, Translations> = {
     clearSearch: 'Aramayı temizle',
     commandPaletteHint: 'Komut menüsü',
     openCommandPalette: 'Hızlı komut menüsünü aç (Ctrl+K)',
-    toggleThemeToLight: 'Gündüz hangar temasına geç',
-    toggleThemeToDark: 'Gece apron koyu temasına geç',
+    toggleThemeToLight: 'Aydınlık temaya geç',
+    toggleThemeToDark: 'Karanlık temaya geç',
     switchLanguageLabel: 'Arayüzü İngilizce yap',
     scopeLabel: 'Sistem kapsamı',
     scopeOptions: {

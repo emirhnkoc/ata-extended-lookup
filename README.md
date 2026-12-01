@@ -10,7 +10,7 @@ An offline-capable, mobile-first **ATA / S1000D Standard Numbering System (SNS)*
 - **Gallery-Style Right-Edge ATA Scrubber**: Touch/pointer-draggable vertical index (`00` → `99`) with 1:1 scroll tracking, a spring-animated cockpit readout loupe, subtle haptic feedback on mobile, `IntersectionObserver` scroll sync, and keyboard slider navigation.
 - **Civil / All / Military Scope & Multi-Variant Tabs**: Defaults to **Civil** aviation systems; toggle **All** or **Military** with one click. Chapters `42`, `46`, and `72` present their official S1000D variants via accessible tabs.
 - **Bilingual UI (`TR` / `EN`) + Turkish Aviation Search**: Preserves verbatim English S1000D titles and definitions while supporting diacritic-insensitive Turkish search (`iniş takımı` / `inis takimi`, `yakıt`, `buzlanma`, `hidrolik`, `32-40`, `3240`).
-- **AMM Hangar / Night Apron Themes**: High-contrast daylight manual theme and dark flight-deck/apron theme following system preference without FOUC.
+- **Dark / Light Themes**: High-contrast Light theme and Dark theme following system preference without FOUC.
 - **Quick Copy, Favorites & `⌘K` Palette**: One-tap copy with toast confirmation, starred chapters (`localStorage`), full S1000D reading drawer, and `⌘K` / `Ctrl+K` command menu.
 - **Offline PWA**: Pre-cached via Workbox (`vite-plugin-pwa`) for hangar use without connectivity.
 
